@@ -1,0 +1,504 @@
+/* 文章正文与 Markdown / 代码高亮样式（阶段 2 起使用）
+   颜色优先取 tokens.css 变量；代码高亮配色为独立一套轻量 token（不引入完整 hljs 主题包）。 */
+
+:root {
+  --code-toolbar-bg: #ececec;
+  --code-border: #e5e5e5;
+  --code-btn-color: #6a737d;
+  --code-text: #383a42;
+  --code-linenum: #b3b3b3;
+  --inline-code-text: #c7254e;
+
+  /* atom-one-light 风格代码 token */
+  --hl-base: #383a42;
+  --hl-comment: #a0a1a7;
+  --hl-keyword: #a626a4;
+  --hl-tag: #e45649;
+  --hl-literal: #0184bb;
+  --hl-string: #50a14f;
+  --hl-number: #986801;
+  --hl-title: #4078f2;
+  --hl-builtin: #c18401;
+}
+
+html[data-theme='dark'] {
+  --code-toolbar-bg: #242932;
+  --code-border: #3a414d;
+  --code-btn-color: #9aa3b0;
+  --code-text: #abb2bf;
+  --code-linenum: #5c6370;
+  --inline-code-text: #cbba7d;
+
+  /* one-dark 风格代码 token */
+  --hl-base: #abb2bf;
+  --hl-comment: #7f848e;
+  --hl-keyword: #c678dd;
+  --hl-tag: #e06c75;
+  --hl-literal: #56b6c2;
+  --hl-string: #98c379;
+  --hl-number: #d19a66;
+  --hl-title: #61afef;
+  --hl-builtin: #e5c07b;
+}
+
+/* ---------- 文章正文排版 ---------- */
+
+.article-content {
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.md-html {
+  display: contents;
+}
+
+.article-content p {
+  margin: 0 0 1.15em;
+}
+
+.article-content a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.article-content a:hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+}
+
+.article-content strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.article-content em {
+  font-style: italic;
+}
+
+.article-content .content-heading {
+  position: relative;
+  color: var(--heading);
+  font-weight: 600;
+  line-height: 1.35;
+  scroll-margin-top: 76px;
+}
+
+.article-content h1 {
+  margin: 1.4em 0 0.6em;
+  font-size: 1.75em;
+}
+
+.article-content h2 {
+  margin: 1.5em 0 0.65em;
+  font-size: 1.5em;
+}
+
+.article-content h3 {
+  margin: 1.35em 0 0.5em;
+  font-size: 1.25em;
+}
+
+.article-content h4 {
+  margin: 1.2em 0 0.45em;
+  color: var(--heading);
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.article-content > .md-html:first-child > .content-heading:first-child,
+.article-content > .md-html:first-child > p:first-child {
+  margin-top: 0;
+}
+
+.article-content .md-html:last-child > :last-child,
+.article-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* 标题锚点按钮（hover 出现；触屏常显） */
+.article-content .heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: 6px;
+  padding: 0;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.7em;
+  font-weight: 400;
+  vertical-align: middle;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.article-content .content-heading:hover .heading-anchor,
+.article-content .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.article-content .heading-anchor:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+@media (hover: none) {
+  .article-content .heading-anchor {
+    opacity: 0.7;
+  }
+}
+
+/* 列表（base.css 里做了全局 reset，这里恢复正文语义） */
+.article-content ul,
+.article-content ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.6em;
+}
+
+.article-content ul {
+  list-style: disc;
+}
+
+.article-content ol {
+  list-style: decimal;
+}
+
+.article-content li {
+  margin: 0.3em 0;
+}
+
+.article-content li > ul,
+.article-content li > ol {
+  margin: 0.3em 0 0;
+}
+
+.article-content li::marker {
+  color: var(--muted);
+}
+
+/* 引用块 */
+.article-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.65em 1em;
+  border-left: 4px solid var(--brand);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--code-bg);
+  color: var(--text);
+}
+
+.article-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行内代码 */
+.article-content :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
+  font-family: var(--font-code);
+  font-size: 0.88em;
+}
+
+/* 图片 */
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+
+.article-content p > img:only-child {
+  margin: 0.4em auto 1.2em;
+}
+
+.article-content hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* 表格：外层横向滚动，窄屏不撑破页面 */
+.article-content .table-scroll {
+  margin: 1.25em 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+
+.article-content th,
+.article-content td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.article-content thead th {
+  background: var(--inline-code-bg);
+  color: var(--heading);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.article-content td code,
+.article-content th code {
+  white-space: nowrap;
+  word-break: normal;
+}
+
+/* 脚注 */
+.article-content .footnotes-sep {
+  display: none;
+}
+
+.article-content .footnotes {
+  margin-top: 2.2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.article-content .footnotes ol {
+  margin-bottom: 0;
+  padding-left: 1.4em;
+}
+
+.article-content .footnotes p {
+  margin-bottom: 0.4em;
+}
+
+.article-content sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* KaTeX 独立公式：过宽时内部横向滚动 */
+.article-content .katex-display {
+  margin: 1.15em 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.article-content .katex {
+  font-size: 1.05em;
+}
+
+/* ---------- 代码块 ---------- */
+
+.code-block {
+  margin: 1.25em 0;
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  font-family: var(--font-code);
+}
+
+.code-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 4px 10px 4px 14px;
+  border-bottom: 1px solid var(--code-border);
+  background: var(--code-toolbar-bg);
+}
+
+.code-heading {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.code-lang {
+  flex: none;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.code-title {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-actions {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: center;
+}
+
+.code-btn {
+  padding: 3px 8px;
+  border-radius: 3px;
+  color: var(--code-btn-color);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.code-btn:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.code-btn.is-copied {
+  color: var(--brand);
+}
+
+.code-pre {
+  margin: 0;
+  padding: 12px 0;
+  overflow-x: auto;
+  color: var(--code-text);
+  font-family: var(--font-code);
+  font-size: 0.85em;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.code-block.is-long .code-pre {
+  max-height: 45rem;
+  overflow-y: auto;
+}
+
+.code-block.is-collapsed .code-pre {
+  display: none;
+}
+
+.code-pre code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.code-line {
+  position: relative;
+  display: block;
+  padding: 0 16px 0 52px;
+  white-space: pre;
+}
+
+.code-line::before {
+  position: absolute;
+  left: 0;
+  width: 36px;
+  color: var(--code-linenum);
+  content: attr(data-line);
+  text-align: right;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hljs {
+  color: var(--hl-base);
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: var(--hl-keyword);
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: var(--hl-tag);
+}
+
+.hljs-literal {
+  color: var(--hl-literal);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: var(--hl-string);
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: var(--hl-number);
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: var(--hl-title);
+}
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: var(--hl-builtin);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-link {
+  text-decoration: underline;
+}

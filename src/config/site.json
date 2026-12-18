@@ -1,0 +1,58 @@
+{
+  "name": "Changhua",
+  "title": "Changhua · 个人技术博客",
+  "description": "Changhua 的个人技术博客，记录前端、Vue、Vite 与静态站点的实践与思考。",
+  "siteUrl": "https://nlbsxbs.github.io",
+  "avatar": "/images/avatar.png",
+  "pageSize": 5,
+  "profile": {
+    "name": "Changhua",
+    "location": "Shenzhen, China",
+    "followText": "关注我",
+    "followUrl": "https://github.com/nlbsxbs"
+  },
+  "nav": [
+    {
+      "label": "首页",
+      "to": "/"
+    },
+    {
+      "label": "归档",
+      "to": "/archives/"
+    },
+    {
+      "label": "分类",
+      "to": "/categories/"
+    },
+    {
+      "label": "标签",
+      "to": "/tags/"
+    },
+    {
+      "label": "导航",
+      "to": "/about/"
+    }
+  ],
+  "github": "https://github.com/nlbsxbs",
+  "social": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/nlbsxbs"
+    },
+    {
+      "name": "RSS",
+      "icon": "rss",
+      "url": "/rss.xml"
+    }
+  ],
+  "license": {
+    "enabled": false,
+    "name": "CC BY-NC-SA 4.0",
+    "url": ""
+  },
+  "footer": {
+    "copyright": "© 2026 Changhua",
+    "poweredBy": "Powered by Vue & Vite"
+  }
+}

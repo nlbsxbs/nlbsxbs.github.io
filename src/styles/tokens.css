@@ -1,0 +1,81 @@
+/* 设计 token：数值取自 docs/reference/tokens.json（旧站渲染 CSS 实测）
+   light 为默认主题，dark 通过 html[data-theme="dark"] 切换。
+   改配色只改这里，组件内一律使用变量。 */
+
+:root {
+  --font-sans: Ubuntu, Roboto, 'Open Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-code: 'Source Code Pro', Consolas, 'Microsoft YaHei', monospace;
+
+  /* light */
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --card-border: #ededed;
+  --text: #4a4a4a;
+  --heading: #363636;
+  --muted: #7a7a7a;
+  --brand: #3273dc;
+  --brand-hover: #2366d1;
+  --brand-soft: rgba(50, 115, 220, 0.1);
+  --pink: #f14668;
+  --border: #ededed;
+  --inline-code-bg: #f5f5f5;
+  --btn-bg: #f5f5f5;
+  --btn-bg-hover: #eeeeee;
+  --badge-bg: #f5f5f5;
+  --btn-primary-bg: #3273dc;
+  --btn-primary-bg-hover: #2366d1;
+  --btn-primary-text: #ffffff;
+  --navbar-bg: #ffffff;
+  --footer-bg: #ffffff;
+  --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1);
+  --shadow-nav: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+  /* 搜索弹层与命中高亮 */
+  --overlay: rgba(0, 0, 0, 0.55);
+  --modal-bg: #ffffff;
+  --mark-bg: rgba(50, 115, 220, 0.12);
+  --mark-text: var(--brand);
+
+  --radius: 4px;
+  --radius-pill: 999px;
+  --card-pad: 24px;
+  --gap: 24px;
+
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --bg: #0e1225;
+  --card: rgba(40, 44, 52, 0.5);
+  --card-hover: rgba(40, 44, 52, 0.8);
+  --card-border: transparent;
+  --text: #c0c0c0;
+  --heading: #c0c0c0;
+  --muted: rgba(192, 192, 192, 0.65);
+  --brand: #5299e0;
+  --brand-hover: #ffffff;
+  --brand-soft: rgba(82, 153, 224, 0.16);
+  --pink: #f06a82;
+  --border: #373d48;
+  --inline-code-bg: #2c313a;
+  --btn-bg: #373d48;
+  --btn-bg-hover: #434a56;
+  --badge-bg: #373d48;
+  --btn-primary-bg: #373d48;
+  --btn-primary-bg-hover: #434a56;
+  --btn-primary-text: #c0c0c0;
+  --navbar-bg: rgba(40, 44, 52, 0.5);
+  --footer-bg: rgba(40, 44, 52, 0.5);
+  --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-nav: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+  --overlay: rgba(0, 0, 0, 0.62);
+  --modal-bg: #1b2029;
+  --mark-bg: rgba(82, 153, 224, 0.22);
+  --mark-text: #8fc0f5;
+
+  color-scheme: dark;
+}

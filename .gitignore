@@ -1,0 +1,23 @@
+# dependencies / build output
+node_modules/
+dist/
+.vite-ssg-temp/
+
+# generated content outputs (md 是唯一源头，以下均为构建产物)
+src/generated/posts-meta.json
+public/search-index.json
+
+# local working notes (skills under .workbuddy/skills are tracked)
+.workbuddy/memory/
+
+# local screenshots & logs
+docs/screenshots/
+*.log
+.DS_Store
+
+# internal working docs (not part of the public site repo)
+docs/reference/
+docs/prompt/
+docs/START-HERE.md
+docs/kickoff-prompt.md
+docs/kickoff-verifier-prompt.md
