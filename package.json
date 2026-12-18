@@ -21,7 +21,7 @@
     "@vscode/markdown-it-katex": "^1.1.2",
     "flexsearch": "^0.8.212",
     "highlight.js": "^11.13.0",
-    "katex": "^0.16.47",
+    "katex": "^0.18.2",
     "markdown-it": "^14.3.4",
     "markdown-it-footnote": "^4.1.0",
     "pinyin-pro": "^3.29.5",
