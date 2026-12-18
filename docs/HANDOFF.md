@@ -218,3 +218,12 @@ SCREEN_URL=http://localhost:4173/ node scripts/screenshot.mjs   # 截图到 docs
 - 重写 `README.md`（原内容停留在阶段 1）：项目定位（Vue 3 + Vite + TypeScript + vite-ssg，非 Hexo）、已实现功能、环境与常用命令、写文章完整指引（`content/posts/` 顶层 `.md`、frontmatter 全字段表、分类/标签三种写法与注意事项、单分类/单标签/无分类/无标签示例、`description` 与 `<!-- more -->` 摘要、支持的 Markdown/公式/图片/代码块/语言列表/标题与折叠、写完如何看效果）、`site.json` 配置字段、GitHub Pages 发布步骤（明确当前尚未创建 `.github/workflows/deploy.yml`，只写步骤不执行发布，含 `VITE_BASE` 子路径与 `verify`）、目录速览。
 - 新建 `docs/MAINTENANCE.md`：技术栈分工、构建流水线（build-content → posts-meta/search-index → vite-ssg → postbuild → verify）、目录与每个文件的职责表（内容/工具/入口/页面/组件/样式/脚本）、常见改动速查表、实战步骤（新增独立页面 6 步含 `router.ts` + `vite.config.ts` 的 `staticRoutes`、侧栏加卡片、文章页加区块/新增 frontmatter 字段、新增图标、改 Markdown 渲染、新增高亮语言、链接与子路径/base 约定、分页联动）、约定与坑（生成产物勿手改、颜色走 tokens、dev 中新增文章需重启、slug 唯一、中文路由不 encode 等）、修改后自检清单、以后让 AI 改功能的沟通方式。
 - 未运行构建（文档改动不影响产物，现有 dist 仍为 4 篇文章、16 页）。
+
+---
+
+## 13. 正式发布到 GitHub Pages（2026-12-18）
+
+- 仓库：`nlbsxbs/nlbsxbs.github.io`（用户站点根地址 https://nlbsxbs.github.io/ ，分支 `master`）；旧 Hexo 输出已被新站源码整体替换（强制推送，原提交 `44f9457` → 新提交 `dc8cc38`）。
+- 发布前配置：`src/config/site.json`（siteUrl/avatar `/images/avatar.png`/GitHub 链接/RSS 社交项）、`public/favicon.svg` + `index.html` favicon、`.github/workflows/deploy.yml`（Node 22、`npm ci`、`build`、`verify`、`upload-pages-artifact`、`deploy-pages`，push master / workflow_dispatch 触发）、`.gitignore` 排除生成物与内部文档（`docs/reference/`、`docs/prompt/`、`.workbuddy/memory/` 等；`.workbuddy/skills/` 保留）。本地提交含 76 个站点源码文件，`dist/`、`node_modules/`、`posts-meta.json`、`search-index.json` 不入库。
+- GitHub Actions 运行 #1「Rebuild blog with Vue 3 + Vite + vite-ssg」（run 50241551217）：build 24s、deploy 27s，**Success**，部署环境 github-pages，URL https://nlbsxbs.github.io/ 。同时旧 Pages 的 `pages-build-deployment`（Jekyll）运行一次失败（run 50241541210），不影响新站；之后以 GitHub Actions 为发布源。
+- 线上验证（2026-12-18 06:44 UTC 起）：首页 `zh-CN`、标题 `Changhua · 个人技术博客`、5 张文章卡、导航 5 项、头像 `/images/avatar.png`；`/archives/`、`/categories/`、`/tags/`、`/about/`、`/posts/hello-world/`、`/posts/icarus-markdown-advanced-usage/`、`/categories/博客/`、`/tags/hexo/` 均 200；文章页标签 `hexo markdown icarus`、左栏「分类 归档 标签」卡、代码块正常；`/rss.xml`、`/sitemap.xml`、`/search-index.json`、`/favicon.svg` 200；未知路径返回 404 且显示「页面未找到 · Changhua」；浏览器冒烟：首页/文章页/搜索弹层（`Ctrl+K` 打开，placeholder「想要查找什么…」）/404 正常，唯一 console 404 来自刻意访问的未知路径。截图 `docs/screenshots/stage4/live-home-light.png`。
