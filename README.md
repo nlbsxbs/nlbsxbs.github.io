@@ -324,11 +324,21 @@ categories:
 
 一次性设置（已配置好，如以后重建仓库需要再做）：仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**；免费账户下仓库需为 Public。`dist/`、`src/generated/posts-meta.json`、`public/search-index.json` 均由构建生成，不提交到仓库（已在 `.gitignore`）。
 
-### 以后更新文章
+### 以后更新文章（固定快流程）
 
-- 新增或修改 `content/posts/*.md`、`public/images/*`，提交并推送到 `master`，CI 自动重建并发布；通常 1–3 分钟生效（GitHub Pages 缓存可能让部分访客稍晚看到，最多约 10 分钟）。
-- 每次发布都是**全量重新构建整个站点、整体切换**：归档计数、分类/标签页、分页、相关文章、搜索索引、RSS、sitemap 都依赖全部文章，全量重建最可靠，也不会出现「首页更新了但归档还是旧的」；你不需要手动挑选要发布哪些文件。
-- 本地验证：`npm run build && npm run preview`，打开 http://localhost:4173/ 查看。
+日常只改文章时，**不需要本地构建、不需要手动上传文件，跑完下面三步即可**，GitHub Actions 会在云端构建、校验并发布（通常 1–3 分钟生效）：
+
+```bash
+git add content/posts public/images
+git commit -m "post: 文章标题"
+git push
+```
+
+- 只用把改动提交到 `master`；CI 会重新扫描全部文章、重建全部页面，并整体切换 `dist/`。归档计数、分类/标签页、分页、相关文章、搜索索引、RSS、sitemap 都由 CI 自动更新。
+- **避免多余耗时**：内容更新只推 `master` 一次，不要为同一个改动反复提交/重复 push，也不要每次都在本地跑 `build` + `verify`。本地可选看一眼效果：`npm run dev` 或 `npm run build && npm run preview`（http://localhost:4173/）。
+- 只有**改了项目代码/配置**（`src/`、`scripts/`、`vite.config.ts`、`site.json` 等）时，推送前先本地跑 `npm run typecheck && npm run build && npm run verify`；文章改动交给 CI 即可。
+- 推送凭据已保存在本机 Git 凭据管理器，后续 `git push` 不再要求登录 GitHub。
+- 每次发布都是**全量重新构建、整体切换**（不是只上传某几个 HTML），这是静态博客最稳的方式；Git 传输层仍然只发送改动文件。
 
 ### 如果以后改用项目站点或自定义域名
 

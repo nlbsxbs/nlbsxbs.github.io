@@ -359,3 +359,31 @@ npm run preview     # http://localhost:4173/ 人工点一遍
 - 「文章页加一个阅读数」→ 需要说明数据来源（本项目是纯静态，没有后端）
 - 「换一套配色」→ 只改 `src/styles/tokens.css`
 - 「加一个留言板」→ 静态站本身没有后端，需要先决定用第三方评论系统还是云服务，再决定动 `PostPage.vue` 与部署方式
+
+
+---
+
+## 9. 日常发文章固定流程（快路径）
+
+**只改文章内容（`content/posts/*.md`、`public/images/*`）时**：不跑本地构建，一次 push 上线。
+
+```bash
+git add content/posts public/images
+git commit -m "post: 文章标题"
+git push
+```
+
+- 推送到 `master` 后由 `.github/workflows/deploy.yml` 在 GitHub Actions 云端执行 `npm ci` → `npm run build`（含 `build-content` 重新生成元数据/搜索索引与 vite-ssg 预渲染）→ `npm run verify` → 上传并发布，通常 1–3 分钟。
+- 已在仓库 Settings → Pages 将 Source 设为 **GitHub Actions**（`build_type: workflow`），不会再出现旧的分支 Jekyll 构建。
+- 不要为同一次改动做多次文档提交/重复 push；推送后看一次 Actions 结果即可。
+- 需要看本地效果时才运行 `npm run dev` 或 `npm run build && npm run preview`。
+- 推送凭据已由本机 Git Credential Manager 保存，免登录。
+
+**改了代码或配置（`src/`、`scripts/`、`vite.config.ts`、`src/config/site.json` 等）时**：推送前先本地自检，再提交推送。
+
+```bash
+npm run typecheck && npm run build && npm run verify
+git add -A
+git commit -m "feat/fix: ..."
+git push
+```
